@@ -112,7 +112,7 @@ begin
   Series2.clear;
 
   // Transformasi Fourier Diskrit (DFT): X[k] = sum x[n] * e^(-j * 2 * pi * k * n / N)
-  for k:= 0 to (N div 2) - 1 do
+  for k:= 0 to (N div 2) do
     begin
       Re_Xk := 0;
       Im_Xk := 0;
@@ -124,8 +124,8 @@ begin
           Im_Xk := Im_Xk - SignalData[i] * sin((2 * pi * k * i) / N);
         end;
 
-      // Spektrum magnitudo: |X[k]| = sqrt(Re^2 + Im^2), dibagi N untuk k = 0 (DC), selain itu dibagi N/2
-      if k = 0 then
+      // Spektrum magnitudo: |X[k]| = sqrt(Re^2 + Im^2), dibagi N untuk k = 0 (DC) dan k = N/2 (Nyquist), selain itu dibagi N/2
+      if (k = 0) or (k = (N div 2)) then
         Mag := sqrt(sqr(Re_Xk) + sqr(Im_Xk)) / N
       else
         Mag := sqrt(sqr(Re_Xk) + sqr(Im_Xk)) / (N / 2);

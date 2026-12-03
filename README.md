@@ -21,17 +21,17 @@ X[k] = Σ x[n] · e^(-j·2π·k·n / N)
 
 Re{X[k]} =  Σ x[n] · cos(2π·k·n / N)
 Im{X[k]} = -Σ x[n] · sin(2π·k·n / N)
-|X[k]|   = √(Re² + Im²) / N        (k = 0, DC)
-|X[k]|   = √(Re² + Im²) / (N/2)    (k > 0)
+|X[k]|   = √(Re² + Im²) / N        (k = 0, DC and k = N/2, Nyquist)
+|X[k]|   = √(Re² + Im²) / (N/2)    (otherwise)
 ```
-The spectrum is plotted for `k = 0 … N/2 − 1` as a bar chart, with each bin converted to Hz:
+The spectrum is plotted for `k = 0 … N/2` as a bar chart, with each bin converted to Hz:
 ```
 f = k · fs / N
 ```
 | Signal | fs | N | Bin width | Range shown |
 |---|---|---|---|---|
-| X+Y | 256 Hz | 256 | 1 Hz | 0–127 Hz |
-| ECG | 500 Hz | 5000 | 0.1 Hz | 0–249.9 Hz |
+| X+Y | 256 Hz | 256 | 1 Hz | 0–128 Hz |
+| ECG | 500 Hz | 5000 | 0.1 Hz | 0–250 Hz |
 
 > The ECG values use a decimal comma (`-0,115`), so `StrToFloat` needs a comma-decimal Windows locale (e.g. Indonesian).
 
